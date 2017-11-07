@@ -1,0 +1,9 @@
+SFML-2.4.2/
+*.opendb
+*.db
+*.filters
+*.user
+src/Pang/Debug/*
+src/Pang/x64/*
+src/Pang/ipch/*
+src/Pang/.vs
