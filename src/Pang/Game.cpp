@@ -1,25 +1,27 @@
 #include "Game.h"
+#include "SplashScreen.h"
+#include "MainMenu.h"
 
 void Game::Start(void)
 {
-    if (gameState != Uninitialized)
-        return;
+  if(_gameState != Uninitialized)
+    return;
+  
+  _mainWindow.create(sf::VideoMode(1024,768,32),"Pang!");
+  
+  _gameState = Game::ShowingSplash;
 
-    mainWindow.create(sf::VideoMode(1024, 768, 32), "Pang!");
-    gameState = Game::Playing;
+  while(!IsExiting())
+  {
+    GameLoop();
+  }
 
-    while (!IsExiting())
-    {
-        GameLoop();
-    }
-
-    mainWindow.close();
-    gameState = Game::Uninitialized;
+  _mainWindow.close();
 }
 
 bool Game::IsExiting()
 {
-    if (gameState == Game::Exiting)
+    if (_gameState == Game::Exiting)
         return true;
     else
         return false;
@@ -27,27 +29,66 @@ bool Game::IsExiting()
 
 void Game::GameLoop()
 {
-    sf::Event currentEvent;
-    while (mainWindow.pollEvent(currentEvent))
-    {
-
-        switch (gameState)
+  switch(_gameState)
+  {
+    case Game::ShowingMenu:
+      {
+        ShowMenu();
+        break;
+      }
+    case Game::ShowingSplash:
+      {
+        ShowSplashScreen();
+        break;
+      }
+    case Game::Playing:
+      {
+        sf::Event currentEvent;
+        while(_mainWindow.pollEvent(currentEvent))
         {
-            case Game::Playing:
+            _mainWindow.clear(sf::Color(sf::Color(0,0,0)));
+            _mainWindow.display();
+        
+            if (currentEvent.type == sf::Event::Closed) 
             {
-                mainWindow.clear(sf::Color(255, 0, 0));
-                mainWindow.display();
+                _gameState = Game::Exiting;
+            }
 
-                if (currentEvent.type == sf::Event::Closed)
+            if(currentEvent.type == sf::Event::KeyPressed)
+            {
+                if (currentEvent.key.code == sf::Keyboard::Escape)
                 {
-                    gameState = Game::Exiting;
+                    ShowMenu();
                 }
-                break;
             }
         }
-    }
+        break;
+      }
+  }
+}
+
+void Game::ShowSplashScreen()
+{
+  SplashScreen splashScreen;
+  splashScreen.Show(_mainWindow);
+  _gameState = Game::ShowingMenu;
+}
+
+void Game::ShowMenu()
+{
+  MainMenu mainMenu;
+  MainMenu::MenuResult result = mainMenu.Show(_mainWindow);
+  switch(result)
+  {
+    case MainMenu::Exit:
+      _gameState = Game::Exiting;
+      break;
+    case MainMenu::Play:
+      _gameState = Game::Playing;
+      break;
+  }
 }
 
 
-Game::GameState Game::gameState = Uninitialized;
-sf::RenderWindow Game::mainWindow;
+Game::GameState Game::_gameState = Uninitialized;
+sf::RenderWindow Game::_mainWindow;
