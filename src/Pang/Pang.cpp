@@ -2,13 +2,12 @@
 //
 
 #include "SFML/Graphics.hpp"
+#include "Game.h"
 
 
 int main(int argc, char** argv)
 {
-    sf::RenderWindow renderWindow(sf::VideoMode(640, 480), "Hello SFML");
-    while (true) {
-        renderWindow.clear();
-        renderWindow.display();
-    }
+    Game::Start();
+
+    return 0;
 }
