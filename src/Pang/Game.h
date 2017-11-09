@@ -17,6 +17,7 @@ public:
     static void Start();
     static sf::RenderWindow& GetWindow();
     static float GetElapsedTime();
+    static GameObjectManager* GetGameObjectManager();
 
 private:
   static bool IsExiting();

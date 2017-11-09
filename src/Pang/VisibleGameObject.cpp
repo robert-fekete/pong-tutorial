@@ -61,6 +61,21 @@ sf::Sprite& VisibleGameObject::GetSprite()
     return _sprite;
 }
 
+float VisibleGameObject::GetHeight() const
+{
+    return _sprite.getLocalBounds().height;
+}
+
+float VisibleGameObject::GetWidth() const
+{
+    return _sprite.getLocalBounds().width;
+}
+
+sf::Rect<float> VisibleGameObject::GetBoundingRect() const
+{
+    return sf::Rect<float>(_sprite.getPosition().x, _sprite.getPosition().y, _sprite.getLocalBounds().width, _sprite.getLocalBounds().height);
+}
+
 bool VisibleGameObject::IsLoaded() const
 {
     return _isLoaded;

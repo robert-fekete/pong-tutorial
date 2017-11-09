@@ -40,6 +40,11 @@ float Game::GetElapsedTime()
     return delta.asSeconds();
 }
 
+GameObjectManager* Game::GetGameObjectManager() 
+{
+    return &_gameObjectManager;
+}
+
 bool Game::IsExiting()
 {
     if (_gameState == Game::Exiting)
