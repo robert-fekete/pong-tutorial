@@ -1,16 +1,23 @@
 #include "Game.h"
 #include "SplashScreen.h"
 #include "MainMenu.h"
+#include "PlayerPaddle.h"
+#include "GameBall.h"
 
 void Game::Start(void)
 {
   if(_gameState != Uninitialized)
     return;
   
-  _mainWindow.create(sf::VideoMode(1024,768,32),"Pang!");
+  _mainWindow.create(sf::VideoMode(SCREEN_WIDTH, SCREEN_HEIGHT, 32),"Pang!");
 
-  _player1.Load("images/paddle.png");
-  _player1.SetPosition((1024 / 2) - 45, 700);
+  PlayerPaddle *player1 = new PlayerPaddle();
+  player1->SetPosition((1024 / 2) - 45, 700);
+  _gameObjectManager.Add("Paddle1", player1);
+
+  GameBall *ball = new GameBall();
+  ball->SetPosition((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2) - 15);
+  _gameObjectManager.Add("Ball", ball);
   
   _gameState = Game::ShowingSplash;
 
@@ -20,6 +27,17 @@ void Game::Start(void)
   }
 
   _mainWindow.close();
+}
+
+sf::RenderWindow& Game::GetWindow()
+{
+    return _mainWindow;
+}
+
+float Game::GetElapsedTime() 
+{
+    auto delta = _clock.restart();
+    return delta.asSeconds();
 }
 
 bool Game::IsExiting()
@@ -32,43 +50,45 @@ bool Game::IsExiting()
 
 void Game::GameLoop()
 {
-  switch(_gameState)
-  {
+    sf::Event currentEvent;
+    _mainWindow.pollEvent(currentEvent);
+
+    switch(_gameState)
+    {
     case Game::ShowingMenu:
-      {
+        {
         ShowMenu();
         break;
-      }
+        }
     case Game::ShowingSplash:
-      {
+        {
         ShowSplashScreen();
         break;
-      }
+        }
     case Game::Playing:
-      {
-        sf::Event currentEvent;
-        while(_mainWindow.pollEvent(currentEvent))
         {
-            _mainWindow.clear(sf::Color(sf::Color(0,0,0)));
-            _player1.Draw(_mainWindow);
-            _mainWindow.display();
-        
-            if (currentEvent.type == sf::Event::Closed) 
-            {
-                _gameState = Game::Exiting;
-            }
+        _mainWindow.clear(sf::Color(sf::Color(0, 0, 0)));
 
-            if(currentEvent.type == sf::Event::KeyPressed)
+        _gameObjectManager.UpdateAll();
+        _gameObjectManager.DrawAll(_mainWindow);
+        _mainWindow.display();
+        
+        
+        if (currentEvent.type == sf::Event::Closed) 
+        {
+            _gameState = Game::Exiting;
+        }
+
+        if(currentEvent.type == sf::Event::KeyPressed)
+        {
+            if (currentEvent.key.code == sf::Keyboard::Escape)
             {
-                if (currentEvent.key.code == sf::Keyboard::Escape)
-                {
-                    ShowMenu();
-                }
+                ShowMenu();
             }
         }
         break;
-      }
-  }
+        }
+    }
 }
 
 void Game::ShowSplashScreen()
@@ -96,4 +116,5 @@ void Game::ShowMenu()
 
 Game::GameState Game::_gameState = Uninitialized;
 sf::RenderWindow Game::_mainWindow;
-PlayerPaddle Game::_player1;
+GameObjectManager Game::_gameObjectManager;
+sf::Clock Game::_clock;

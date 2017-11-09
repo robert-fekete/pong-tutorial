@@ -1,15 +1,22 @@
-#pragma once
+#ifndef GAME_H
+#define GAME_H
+
 #include "SFML\Window.hpp"
 #include "SFML\Graphics.hpp"
 //#include "SFML\System.hpp"
 //#include "SFML\Graphics.hpp"
-#include "PlayerPaddle.h"
+#include "GameObjectManager.h"
 
 
 class Game
 {
 public:
-  static void Start();
+    const static int SCREEN_WIDTH = 1024;
+    const static int SCREEN_HEIGHT = 768;
+
+    static void Start();
+    static sf::RenderWindow& GetWindow();
+    static float GetElapsedTime();
 
 private:
   static bool IsExiting();
@@ -23,5 +30,8 @@ private:
 
   static GameState _gameState;
   static sf::RenderWindow _mainWindow;
-  static PlayerPaddle _player1;
+  static GameObjectManager _gameObjectManager;
+  static sf::Clock _clock;
 };
+
+#endif

@@ -1,5 +1,8 @@
-#pragma once
+#ifndef GAME_OBJECT_MANAGER_H
+#define GAME_OBJECT_MANAGER_H
+
 #include "VisibleGameObject.h"
+#include <string>
 
 class GameObjectManager
 {
@@ -13,6 +16,7 @@ public:
     VisibleGameObject* Get(std::string name) const;
 
     void DrawAll(sf::RenderWindow& renderWindow);
+    void UpdateAll();
 
 private:
     std::map<std::string, VisibleGameObject*> _gameObjects;
@@ -25,3 +29,5 @@ private:
         }
     };
 };
+
+#endif
