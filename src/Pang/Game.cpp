@@ -3,6 +3,8 @@
 #include "MainMenu.h"
 #include "PlayerPaddle.h"
 #include "GameBall.h"
+#include "SFMLSoundProvider.h"
+#include "ServiceLocator.h"
 
 void Game::Start(void)
 {
@@ -11,6 +13,10 @@ void Game::Start(void)
   
   _mainWindow.create(sf::VideoMode(SCREEN_WIDTH, SCREEN_HEIGHT, 32),"Pang!");
 
+  SFMLSoundProvider soundProvider;
+  ServiceLocator::RegisterServiceLocator(&soundProvider);
+  ServiceLocator::GetAudio()->PlaySong("audio/Soundtrack.ogg", true);
+
   PlayerPaddle *player1 = new PlayerPaddle();
   player1->SetPosition((1024 / 2) - 45, 700);
   _gameObjectManager.Add("Paddle1", player1);
@@ -18,7 +24,7 @@ void Game::Start(void)
   GameBall *ball = new GameBall();
   ball->SetPosition((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2) - 15);
   _gameObjectManager.Add("Ball", ball);
-  
+    
   _gameState = Game::ShowingSplash;
 
   while(!IsExiting())

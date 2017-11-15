@@ -15,6 +15,7 @@ private:
     float _initial_velocity;
     float _angle;
     float _elapsedTimeSinceStart;
+    bool _runYet;
 
     float LinearVelocityX(float angle);
     float LinearVelocityY(float angle);
