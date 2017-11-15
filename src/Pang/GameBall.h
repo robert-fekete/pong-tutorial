@@ -12,6 +12,7 @@ public:
 
 private:
     float _velocity;
+    float _initial_velocity;
     float _angle;
     float _elapsedTimeSinceStart;
 

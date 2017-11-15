@@ -5,7 +5,8 @@
 
 
 GameBall::GameBall() :
-    _velocity(230.0f),
+    _velocity(500.0f),
+    _initial_velocity(_velocity),
     _elapsedTimeSinceStart(0.0f)
 {
     Load("images/ball.png");
@@ -105,7 +106,7 @@ void GameBall::Update(float elapsedTime)
             // move to middle of the screen for now and randomize angle
             GetSprite().setPosition(Game::SCREEN_WIDTH / 2, Game::SCREEN_HEIGHT / 2);
             _angle = (float)(rand() % 360);
-            _velocity = 220.0f;
+            _velocity = _initial_velocity;
             _elapsedTimeSinceStart = 0.0f;
         }
 
